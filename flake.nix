@@ -24,6 +24,7 @@
       devShells.${system}.default = pkgs.mkShell {
         packages = [
           pythonEnv
+          pkgs.python3
           # Optional: add tools like uv, ruff, or poetry if you manage a venv
           # pkgs.uv
         ];
