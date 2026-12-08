@@ -117,6 +117,8 @@ The exploit should fail with:
 ╰──────────────────────────────────────────────────────────────────╯
 ```
 
+If you want to run the exploit again, you should delete the contents of the `/out` directory in this repository. Otherwise, the script might report that it completed successfully even if it failed.
+
 ## Conclusion
 
 Major Findings: Out-of-memory errors and heap injections are very easy ways to corrupt data, insert malicious code, or even just access private information. Vulnerabilities such as these can also stay hidden and unpatched for a long time. It is easy to overlook and not always the first thing an attacker will try, even if it is relatively simple, solely because many programs and webpages have protections against them. They are also relatively easy to defend against using conservative memory allocation, protection against hidden memory objects or files, and proper clearing or cleaning of information during and after a session.
