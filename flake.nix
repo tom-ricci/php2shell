@@ -15,6 +15,8 @@
       devShells.${system}.default = pkgs.mkShell {
         packages = [
           pkgs.python3
+          pkgs.docker
+          pkgs.docker-compose
         ];
       };
     };
