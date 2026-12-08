@@ -15,7 +15,7 @@ How this exploit combines them first requires all the apache helps to be held to
 ## Defense/Preventative measures
 There was a patch rolled out for the language on October 21st, 2026. This includes fixes for the two found vulnerabilities. The following information was found via the official [PHP webpage](https://www.php.net/archive/2026.php#2026-10-21-5) and github ([CVE-2026-109618](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w), [CVE-2026-109619](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp)).
 
-\- CVE-2026-109618 (out-of-memory cleanup): To avoid unsafe, early out of context exits, the variable longjmp() was removed and instead replaced with a “...graceful soft OOM triggered at the next VM safe point, and an immediate hard OOM using \_exit() if memory consumption reaches a second, higher threshold.” This patch means that during the shutdown procedure during an out-of-memory event, there will no longer be an invalid event and “PHP's normal ability to limit memory consumption is retained.” 
+\- **CVE-2026-109618 (out-of-memory cleanup):** To avoid unsafe, early out of context exits, the variable longjmp() was removed and instead replaced with a “...graceful soft OOM triggered at the next VM safe point, and an immediate hard OOM using \_exit() if memory consumption reaches a second, higher threshold.” This patch means that during the shutdown procedure during an out-of-memory event, there will no longer be an invalid event and “PHP's normal ability to limit memory consumption is retained.” 
 
 Another defense that was suggested included: 
 
@@ -31,7 +31,7 @@ Another defense that was suggested included:
 
 This would all mitigate any issues regarding out-of-memory loopholes and shutdowns, although it has been noted that this is not a full-proof solution, merely a weak defense.
 
-&#x20;  \* CVE-2026-109619 (stale global state): Because the error lies within the session lifecycle, the proposed defenses stem back to interrupting or breaking the links within it. This included:
+&#x20;  \* **CVE-2026-109619 (stale global state):** Because the error lies within the session lifecycle, the proposed defenses stem back to interrupting or breaking the links within it. This included:
 
 &#x20;  \* Removing fatal errors on any reachable or accessible paths to an attacker.
 
