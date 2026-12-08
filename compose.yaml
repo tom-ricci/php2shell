@@ -1,7 +1,19 @@
 services:
   apache:
-    build: .
+    build: 
+      context: .
+      args:
+        PHP_IMAGE: php:8.4.20-apache-bookworm
     ports:
       - "127.0.0.1:8080:80"
     volumes:
       - ./out:/out
+  apachepatch:
+    build:
+      context: .
+      args:
+        PHP_IMAGE: php:8.4-apache-bookworm
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./out-patched:/out
