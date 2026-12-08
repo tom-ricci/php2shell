@@ -1,4 +1,4 @@
-ARG PHP_IMAGE=php:8.4.apache-bookworm
+ARG PHP_IMAGE=php:8.4.20-apache-bookworm
 FROM ${PHP_IMAGE}
 # FROM php:8.4.20-apache-bookworm
 RUN apt-get update \
